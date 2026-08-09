@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USF EM Weekly Email Archive</title>
+<style>
+  :root {
+    --bg: #f2f4f2;
+    --ink: #1c2420;
+    --muted: #5c6b63;
+    --card: #ffffff;
+    --line: #dde3de;
+    --green: #006747;
+    --green-ink: #ffffff;
+    --chip: #eaf1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a17;
+      --ink: #e7ece8;
+      --muted: #9db0a5;
+      --card: #1d2521;
+      --line: #2e3a33;
+      --green: #0d8a61;
+      --chip: #24322b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141a17; --ink: #e7ece8; --muted: #9db0a5; --card: #1d2521;
+    --line: #2e3a33; --green: #0d8a61; --chip: #24322b;
+  }
+  :root[data-theme="light"] {
+    --bg: #f2f4f2; --ink: #1c2420; --muted: #5c6b63; --card: #ffffff;
+    --line: #dde3de; --green: #006747; --chip: #eaf1ec;
+  }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Aptos", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; padding: 0 16px 64px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header.mast {
+    background: var(--green); color: var(--green-ink);
+    margin: 24px 0 0; border-radius: 10px 10px 0 0;
+    padding: 26px 28px 22px;
+  }
+  .mast .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px;
+    opacity: 0.85; margin: 0 0 8px;
+  }
+  .mast h1 { margin: 0; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+  .meta {
+    background: var(--card); border: 1px solid var(--line); border-top: 0;
+    padding: 16px 28px; display: flex; flex-wrap: wrap; gap: 6px 28px;
+    font-size: 14px;
+  }
+  .meta dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 2px; }
+  .meta dd { margin: 0; }
+  .meta > div { margin: 4px 0; }
+  section.atts {
+    background: var(--card); border: 1px solid var(--line); border-top: 0;
+    border-radius: 0 0 10px 10px; padding: 18px 28px 22px;
+  }
+  .atts h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 0 0 12px; font-weight: 600;
+  }
+  .att {
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 10px;
+    text-decoration: none; color: var(--ink); background: var(--card);
+  }
+  .att:last-child { margin-bottom: 0; }
+  .att:hover { border-color: var(--green); }
+  .att:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .att-badge {
+    flex: none; background: var(--chip); color: var(--green);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    border-radius: 6px; padding: 8px 10px;
+  }
+  .att-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .att-name { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+  .att-desc { font-size: 12.5px; color: var(--muted); }
+  .att-size {
+    margin-left: auto; flex: none; font-size: 13px; color: var(--green);
+    font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .email-shell {
+    margin-top: 28px; border: 1px solid var(--line); border-radius: 10px;
+    background: #f0f1f5; overflow-x: auto; padding: 0;
+  }
+  .email-shell .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); padding: 12px 28px 0; position: sticky; left: 0;
+  }
+  footer.note {
+    color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">USF Emergency Medicine</p>
+    <h1>Weekly Email Archive</h1>
+  </header>
+  <section class="atts" style="border-radius: 0 0 10px 10px; border-top: 0;">
+    <h2>Editions</h2>
+    <a class="att" href="08072026/">
+      <span class="att-badge">08&#183;07</span>
+      <span class="att-meta">
+        <span class="att-name">Week of August 12, 2026</span>
+        <span class="att-desc">Sent Friday, August 7, 2026</span>
+      </span>
+    </a>
+  </section>
+</div>
+</body>
+</html>
