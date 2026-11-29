@@ -130,6 +130,8 @@ def clean_email(raw, kind, imgdir):
     soup = BeautifulSoup(raw, 'lxml')
     for t in soup(['script', 'noscript']):
         t.decompose()
+    for t in soup.select('#awesomewrap, #awesomebar, #awesomeshare, #awesomesocial'):
+        t.decompose()  # Mailchimp archive toolbar
     styles = ''
     if kind == 'full':
         styles = '\n'.join(str(s) for s in soup.find_all('style'))
