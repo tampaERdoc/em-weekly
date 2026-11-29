@@ -4,118 +4,151 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USF EM Weekly Email Archive</title>
+
 <style>
-  :root {
-    --bg: #f2f4f2;
-    --ink: #1c2420;
-    --muted: #5c6b63;
-    --card: #ffffff;
-    --line: #dde3de;
-    --green: #006747;
-    --green-ink: #ffffff;
-    --chip: #eaf1ec;
-  }
+  :root { --bg:#f2f4f2; --ink:#1c2420; --muted:#5c6b63; --card:#fff; --line:#dde3de;
+          --green:#006747; --green-ink:#fff; --chip:#eaf1ec; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141a17;
-      --ink: #e7ece8;
-      --muted: #9db0a5;
-      --card: #1d2521;
-      --line: #2e3a33;
-      --green: #0d8a61;
-      --chip: #24322b;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141a17; --ink: #e7ece8; --muted: #9db0a5; --card: #1d2521;
-    --line: #2e3a33; --green: #0d8a61; --chip: #24322b;
-  }
-  :root[data-theme="light"] {
-    --bg: #f2f4f2; --ink: #1c2420; --muted: #5c6b63; --card: #ffffff;
-    --line: #dde3de; --green: #006747; --chip: #eaf1ec;
-  }
-  body {
-    background: var(--bg); color: var(--ink);
-    font-family: "Aptos", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin: 0; padding: 0 16px 64px;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  header.mast {
-    background: var(--green); color: var(--green-ink);
-    margin: 24px 0 0; border-radius: 10px 10px 0 0;
-    padding: 26px 28px 22px;
-  }
-  .mast .eyebrow {
-    text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px;
-    opacity: 0.85; margin: 0 0 8px;
-  }
-  .mast h1 { margin: 0; font-size: 26px; line-height: 1.2; text-wrap: balance; }
-  .meta {
-    background: var(--card); border: 1px solid var(--line); border-top: 0;
-    padding: 16px 28px; display: flex; flex-wrap: wrap; gap: 6px 28px;
-    font-size: 14px;
-  }
-  .meta dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 2px; }
-  .meta dd { margin: 0; }
-  .meta > div { margin: 4px 0; }
-  section.atts {
-    background: var(--card); border: 1px solid var(--line); border-top: 0;
-    border-radius: 0 0 10px 10px; padding: 18px 28px 22px;
-  }
-  .atts h2 {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--muted); margin: 0 0 12px; font-weight: 600;
-  }
-  .att {
-    display: flex; align-items: center; gap: 14px;
-    border: 1px solid var(--line); border-radius: 8px;
-    padding: 12px 16px; margin-bottom: 10px;
-    text-decoration: none; color: var(--ink); background: var(--card);
-  }
-  .att:last-child { margin-bottom: 0; }
-  .att:hover { border-color: var(--green); }
-  .att:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  .att-badge {
-    flex: none; background: var(--chip); color: var(--green);
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-    border-radius: 6px; padding: 8px 10px;
-  }
-  .att-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .att-name { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
-  .att-desc { font-size: 12.5px; color: var(--muted); }
-  .att-size {
-    margin-left: auto; flex: none; font-size: 13px; color: var(--green);
-    font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .email-shell {
-    margin-top: 28px; border: 1px solid var(--line); border-radius: 10px;
-    background: #f0f1f5; overflow-x: auto; padding: 0;
-  }
-  .email-shell .label {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--muted); padding: 12px 28px 0; position: sticky; left: 0;
-  }
-  footer.note {
-    color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 20px;
-  }
+    :root { --bg:#141a17; --ink:#e7ece8; --muted:#9db0a5; --card:#1d2521; --line:#2e3a33;
+            --green:#0d8a61; --chip:#24322b; } }
+  body { background:var(--bg); color:var(--ink); margin:0; padding:0 12px 64px;
+         font-family:"Aptos",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header.mast { background:var(--green); color:var(--green-ink); margin:20px 0 0;
+                border-radius:10px 10px 0 0; padding:22px 24px 18px; }
+  .mast .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:11px; opacity:.85; margin:0 0 8px; }
+  .mast .eyebrow a { color:inherit; }
+  .mast h1 { margin:0; font-size:24px; line-height:1.2; }
+  .meta, section.list, section.atts { background:var(--card); border:1px solid var(--line); border-top:0; }
+  .meta { padding:14px 24px; display:flex; flex-wrap:wrap; gap:6px 28px; font-size:14px; margin:0; }
+  .meta dt { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 2px; }
+  .meta dd { margin:0; }
+  section.atts { padding:14px 24px 16px; font-size:14px; }
+  .atts h2, .list h2 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted);
+                       margin:0 0 10px; font-weight:600; }
+  .atts ul { margin:0; padding-left:18px; } .atts li { margin:3px 0; overflow-wrap:anywhere; }
+  .atts p { margin:8px 0 0; color:var(--muted); font-size:12.5px; }
+  .last { border-radius:0 0 10px 10px; }
+  .email-shell { margin-top:22px; border:1px solid var(--line); border-radius:10px; background:#f0f1f5; overflow:hidden; }
+  .email-shell iframe { display:block; width:100%; border:0; min-height:600px; background:#f0f1f5; }
+  .pager { display:flex; justify-content:space-between; gap:12px; margin:18px 0 0; font-size:14px; }
+  .pager a { color:var(--green); text-decoration:none; font-weight:600; }
+  section.list { padding:16px 24px 20px; }
+  a.row { display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:8px;
+          padding:11px 14px; margin-bottom:9px; text-decoration:none; color:var(--ink); background:var(--card); }
+  a.row:hover { border-color:var(--green); }
+  .badge { flex:none; background:var(--chip); color:var(--green); font-size:12px; font-weight:700;
+           border-radius:6px; padding:8px 10px; min-width:44px; text-align:center; }
+  .rname { font-weight:600; font-size:15px; display:block; }
+  .rdesc { font-size:12.5px; color:var(--muted); display:block; }
+  .month { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:16px 0 8px; }
+  footer.note { color:var(--muted); font-size:12.5px; text-align:center; margin-top:20px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="mast">
-    <p class="eyebrow">USF Emergency Medicine</p>
-    <h1>Weekly Email Archive</h1>
-  </header>
-  <section class="atts" style="border-radius: 0 0 10px 10px; border-top: 0;">
-    <h2>Editions</h2>
-    <a class="att" href="08072026/">
-      <span class="att-badge">08&#183;07</span>
-      <span class="att-meta">
-        <span class="att-name">Week of August 12, 2026</span>
-        <span class="att-desc">Sent Friday, August 7, 2026</span>
-      </span>
-    </a>
-  </section>
+<header class="mast">
+  <p class="eyebrow">USF Emergency Medicine</p>
+  <h1>Weekly Email Archive, Academic Year 2026-27</h1>
+</header>
+<section class="list last">
+<p style="margin:0 0 6px;font-size:14px">Latest issue: <a style="color:var(--green);font-weight:600" href="11252026/">Week of December 2, 2026</a></p>
+<h2 style="margin-top:12px">All issues (23)</h2>
+<p class="month">Sent in November 2026</p><a class="row" href="11252026/">
+  <span class="badge">Nov<br>25</span>
+  <span><span class="rname">Week of December 2, 2026</span>
+  <span class="rdesc">Sent Wednesday, November 25, 2026</span></span>
+</a><a class="row" href="11202026/">
+  <span class="badge">Nov<br>20</span>
+  <span><span class="rname">Week of November 25, 2026</span>
+  <span class="rdesc">Sent Friday, November 20, 2026</span></span>
+</a><a class="row" href="11132026/">
+  <span class="badge">Nov<br>13</span>
+  <span><span class="rname">Week of November 18, 2026</span>
+  <span class="rdesc">Sent Friday, November 13, 2026</span></span>
+</a><a class="row" href="11062026/">
+  <span class="badge">Nov<br>6</span>
+  <span><span class="rname">Week of November 11, 2026</span>
+  <span class="rdesc">Sent Friday, November 6, 2026</span></span>
+</a><p class="month">Sent in October 2026</p><a class="row" href="10302026/">
+  <span class="badge">Oct<br>30</span>
+  <span><span class="rname">Week of November 4, 2026</span>
+  <span class="rdesc">Sent Friday, October 30, 2026</span></span>
+</a><a class="row" href="10232026/">
+  <span class="badge">Oct<br>23</span>
+  <span><span class="rname">Week of October 28, 2026</span>
+  <span class="rdesc">Sent Friday, October 23, 2026</span></span>
+</a><a class="row" href="10162026/">
+  <span class="badge">Oct<br>16</span>
+  <span><span class="rname">Week of October 21, 2026</span>
+  <span class="rdesc">Sent Friday, October 16, 2026</span></span>
+</a><a class="row" href="10092026/">
+  <span class="badge">Oct<br>9</span>
+  <span><span class="rname">Week of October 14, 2026</span>
+  <span class="rdesc">Sent Friday, October 9, 2026</span></span>
+</a><a class="row" href="10022026/">
+  <span class="badge">Oct<br>2</span>
+  <span><span class="rname">Week of October 7, 2026</span>
+  <span class="rdesc">Sent Friday, October 2, 2026</span></span>
+</a><p class="month">Sent in September 2026</p><a class="row" href="09252026/">
+  <span class="badge">Sep<br>25</span>
+  <span><span class="rname">Week of September 30, 2026</span>
+  <span class="rdesc">Sent Friday, September 25, 2026</span></span>
+</a><a class="row" href="09182026/">
+  <span class="badge">Sep<br>18</span>
+  <span><span class="rname">Week of September 23, 2026</span>
+  <span class="rdesc">Sent Friday, September 18, 2026</span></span>
+</a><a class="row" href="09112026/">
+  <span class="badge">Sep<br>11</span>
+  <span><span class="rname">Week of September 16, 2026</span>
+  <span class="rdesc">Sent Friday, September 11, 2026</span></span>
+</a><a class="row" href="09042026/">
+  <span class="badge">Sep<br>4</span>
+  <span><span class="rname">Week of September 9, 2026</span>
+  <span class="rdesc">Sent Friday, September 4, 2026</span></span>
+</a><p class="month">Sent in August 2026</p><a class="row" href="08282026/">
+  <span class="badge">Aug<br>28</span>
+  <span><span class="rname">Week of September 2, 2026</span>
+  <span class="rdesc">Sent Friday, August 28, 2026</span></span>
+</a><a class="row" href="08212026/">
+  <span class="badge">Aug<br>21</span>
+  <span><span class="rname">Week of August 26, 2026</span>
+  <span class="rdesc">Sent Friday, August 21, 2026</span></span>
+</a><a class="row" href="08142026/">
+  <span class="badge">Aug<br>14</span>
+  <span><span class="rname">Week of August 19, 2026</span>
+  <span class="rdesc">Sent Friday, August 14, 2026</span></span>
+</a><a class="row" href="08072026/">
+  <span class="badge">Aug<br>7</span>
+  <span><span class="rname">Week of August 12, 2026</span>
+  <span class="rdesc">Sent Friday, August 7, 2026</span></span>
+</a><p class="month">Sent in July 2026</p><a class="row" href="07312026/">
+  <span class="badge">Jul<br>31</span>
+  <span><span class="rname">Week of August 5, 2026</span>
+  <span class="rdesc">Sent Friday, July 31, 2026</span></span>
+</a><a class="row" href="07242026/">
+  <span class="badge">Jul<br>24</span>
+  <span><span class="rname">Week of July 29, 2026</span>
+  <span class="rdesc">Sent Friday, July 24, 2026</span></span>
+</a><a class="row" href="07172026/">
+  <span class="badge">Jul<br>17</span>
+  <span><span class="rname">Week of July 22, 2026</span>
+  <span class="rdesc">Sent Friday, July 17, 2026</span></span>
+</a><a class="row" href="07102026/">
+  <span class="badge">Jul<br>10</span>
+  <span><span class="rname">Week of July 15, 2026</span>
+  <span class="rdesc">Sent Friday, July 10, 2026</span></span>
+</a><a class="row" href="07032026/">
+  <span class="badge">Jul<br>3</span>
+  <span><span class="rname">Week of July 8, 2026</span>
+  <span class="rdesc">Sent Friday, July 3, 2026</span></span>
+</a><p class="month">Sent in June 2026</p><a class="row" href="06262026/">
+  <span class="badge">Jun<br>26</span>
+  <span><span class="rname">Week of July 1, 2026</span>
+  <span class="rdesc">Sent Friday, June 26, 2026</span></span>
+</a>
+</section>
+<footer class="note">Issues are added every Friday afternoon.</footer>
 </div>
 </body>
 </html>
