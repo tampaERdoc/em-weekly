@@ -2302,15 +2302,17 @@
 
 <script>
 (function(){
-  var f=document.getElementById('email');
+  var f=document.getElementById('email'), natural=0;
+  function measure(){ try{ var d=f.contentDocument; d.body.style.zoom=''; natural=Math.max(d.documentElement.scrollWidth,d.body.scrollWidth); }catch(e){} }
   function fit(){ try{ var d=f.contentDocument; if(!d||!d.body) return;
-    f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  f.addEventListener('load',function(){ fit();
+    var w=f.clientWidth, z=(natural>w+2)?(w/natural):1;
+    d.body.style.zoom=(z<1)?String(z):'';
+    f.style.height=Math.ceil(Math.max(d.documentElement.scrollHeight,d.body.scrollHeight*(z<1&&!('zoom' in d.body.style)?z:1)))+'px'; }catch(e){} }
+  f.addEventListener('load',function(){ measure(); fit();
     try{ var d=f.contentDocument;
-      [].forEach.call(d.images,function(i){ i.addEventListener('load',fit); });
-      if(window.ResizeObserver){ new ResizeObserver(fit).observe(d.body); } }catch(e){}
-    setTimeout(fit,800); setTimeout(fit,2500); });
-  window.addEventListener('resize',fit);
+      [].forEach.call(d.images,function(i){ i.addEventListener('load',fit); }); }catch(e){}
+    setTimeout(fit,800); setTimeout(fit,2500); setTimeout(fit,6000); });
+  window.addEventListener('resize',function(){ measure(); fit(); });
 })();
 </script>
 
